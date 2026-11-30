@@ -26,7 +26,7 @@ test('every featured project picture responds 200 with an image/webp content typ
   request,
 }) => {
   const srcs = projects.flatMap((p) => p.media.map((m) => m.src))
-  expect(srcs).toHaveLength(2)
+  expect(srcs).toHaveLength(3)
   for (const src of srcs) {
     const url = new URL(src, baseURL)
     expect(url.pathname, src).toMatch(/^\/portfolio\//)
@@ -174,13 +174,20 @@ test('scrolling through Projects selects every project in order, including side-
   await page.evaluate(() => document.querySelector('#projects')!.scrollIntoView({ behavior: 'instant' }))
   const current = () =>
     page.evaluate(() => document.querySelector('#projects [aria-current="true"] :is(h3, h4)')?.textContent ?? null)
-  const titles = projects.map((p) => p.title)
+  const titles = [
+    'Analog 5 A buck converter for the Raspberry Pi 5',
+    'FreeRTOS Inspector',
+    'Dual-slot OTA bootloader',
+    'Trackify: fall-detection safety device',
+    'AQUA GENIUS: edge-ML irrigation',
+  ]
+  expect(projects.map((p) => p.title)).toEqual(titles)
   const seen: string[] = []
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 120; i++) {
     await page.evaluate(
       () =>
         new Promise<void>((resolve) => {
-          window.scrollBy(0, 80)
+          window.scrollBy({ top: 80, behavior: 'instant' })
           requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
         }),
     )

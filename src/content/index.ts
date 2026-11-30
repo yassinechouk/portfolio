@@ -3,19 +3,19 @@ import type { Content } from './types'
 export const content: Content = {
   about: {
     name: 'Yassine Chouk',
-    role: 'Embedded Systems Engineering Student',
+    role: 'Embedded Systems & Hardware Engineering Student',
     affiliation: 'INSAT, Tunisia',
     availability: 'Open to collaborations',
     headline: 'I make microcontrollers keep their promises.',
     tagline: 'Firmware that meets its deadlines, from bare-metal bootloaders to RTOS-driven motor control.',
-    lead: "I'm an embedded systems engineering student at INSAT in Tunis. I write C and C++ firmware for STM32, ESP32-S3 and TI C2000 microcontrollers.",
+    lead: "I'm an embedded systems engineering student at INSAT in Tunis. I write C and C++ firmware for STM32, ESP32-S3 and TI C2000 microcontrollers, and I design the hardware around them: schematics, 4-layer PCBs in KiCad and power electronics.",
     blocks: [
       {
         title: "Let's collaborate",
         text: "Building something with microcontrollers, or have an idea that needs a firmware hand? I'm open to collaborations. Send me a message and let's talk.",
       },
     ],
-    highlights: ['Real-time firmware', 'Bootloaders & OTA', 'Hardware-in-the-loop testing'],
+    highlights: ['Real-time firmware', 'PCB & power electronics', 'Hardware-in-the-loop testing'],
     education: 'INSAT, Engineering degree in Industrial IT & Automation, 2023 to 2028 (expected)',
     spokenLanguages: ['Arabic (native)', 'English (IELTS 7.0, C1)', 'French (C1)', 'German (ÖSD A2)'],
     links: {
@@ -51,8 +51,17 @@ export const content: Content = {
     },
     {
       id: 'testing',
-      label: 'Testing',
-      items: ['Hardware-in-the-loop (HIL)', 'On-target debugging', 'Oscilloscope', 'Logic analyzer'],
+      label: 'Hardware & testing',
+      items: [
+        'KiCad (schematic + 4-layer PCB)',
+        'LTspice / ngspice',
+        'Power electronics',
+        'Analog design',
+        'Hardware-in-the-loop (HIL)',
+        'On-target debugging',
+        'Oscilloscope',
+        'Logic analyzer',
+      ],
     },
   ],
   experience: [
@@ -83,6 +92,24 @@ export const content: Content = {
     },
   ],
   projects: [
+    {
+      id: 'buck-pi5',
+      title: 'Analog 5 A buck converter for the Raspberry Pi 5',
+      featured: true,
+      summary:
+        'A 100 kHz buck converter built only from analog circuitry, with no microcontroller and no controller IC. It turns a 2S–6S LiPo (7–26 V) into 5.17 V at 5 A for a Raspberry Pi 5. It is validated in simulation down to the KiCad board netlist; the board is designed (4 layers, ERC/DRC clean) but not built yet.',
+      tags: ['KiCad 10', 'LTspice', 'ngspice', 'Power electronics', 'Analog control'],
+      role: 'Author',
+      metrics: ['5.17 V / 5 A', '94.7 % efficiency (simulated)', 'Output ≤ 6.2 V with a shorted MOSFET', '4-layer PCB, DRC clean'],
+      media: [
+        {
+          src: 'projects/buck-pi5/pcb-3d.webp',
+          alt: '3D render of the 4-layer buck converter board with its power inductor, capacitors, XT60 battery input and USB-C output',
+          caption: 'KiCad 3D render of the 100 × 60 mm, 4-layer board (designed, not built yet).',
+        },
+      ],
+      repoUrl: 'https://github.com/yassinechouk/buck-pi5',
+    },
     {
       id: 'freertos-inspector',
       title: 'FreeRTOS Inspector',

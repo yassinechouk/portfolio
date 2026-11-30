@@ -20,7 +20,7 @@ function filesUnder(dir: string): string[] {
 
 describe('media assets', () => {
   it('has media to check', () => {
-    expect(allMedia.length).toBe(2)
+    expect(allMedia.length).toBe(3)
   })
 
   it('every project media and experience image file exists under public/', () => {
