@@ -165,9 +165,15 @@ describe('project tiers', () => {
   const compactProjects = content.projects.filter((p) => !p.featured)
   const card = (title: string) => screen.getByRole('heading', { name: title }).closest('article') as HTMLElement
 
-  it('keeps the four projects in order, two featured then two compact', () => {
-    expect(content.projects.map((p) => p.id)).toEqual(['freertos-inspector', 'ota-bootloader', 'trackify', 'aqua-genius'])
-    expect(featuredProjects.map((p) => p.id)).toEqual(['freertos-inspector', 'ota-bootloader'])
+  it('keeps the five projects in order, three featured then two compact', () => {
+    expect(content.projects.map((p) => p.id)).toEqual([
+      'buck-pi5',
+      'freertos-inspector',
+      'ota-bootloader',
+      'trackify',
+      'aqua-genius',
+    ])
+    expect(featuredProjects.map((p) => p.id)).toEqual(['buck-pi5', 'freertos-inspector', 'ota-bootloader'])
     expect(compactProjects.map((p) => p.id)).toEqual(['trackify', 'aqua-genius'])
   })
 

@@ -1,12 +1,12 @@
 # Portfolio
 
-A scroll-driven portfolio for Yassine Chouk, an embedded / IoT / systems engineer. A 3D microcontroller chip (package, pins, die, traces) sits behind the page and the camera moves to a new stop as you scroll through six sections:
+A scroll-driven portfolio for Yassine Chouk, an embedded systems and hardware engineering student. A 3D microcontroller chip (package, pins, die, traces) sits behind the page and the camera moves to a new stop as you scroll through six sections:
 
 1. **Hero** - name, headline, links to the projects and the CV.
 2. **About** - bio, highlights, education, spoken languages and a profile photo slot (initials until a photo is added).
-3. **Skills** - six skill groups; each group lights up a block of the die.
+3. **Skills** - six skill groups (including Hardware & testing: KiCad, simulation, power electronics, HIL); each group lights up a block of the die.
 4. **Experience** - the two internships as a timeline, with outcomes and tags (an entry can optionally carry one picture).
-5. **Projects** - two tiers. The two featured projects are big cards (two columns on desktop, stacked on phones) with one picture, a short description, measured-result chips, tags, a role line and a repository link; clicking the picture opens it in a lightbox (Escape or Close dismisses it). Under "More projects", the other two are compact rows with a title, one line, three tags and a link, and no picture. Whichever item is nearest the middle of the screen (or clicked or focused) is marked with an accent border, and it lights up a pin on the chip.
+5. **Projects** - two tiers. The three featured projects are big cards (the first, the analog buck converter, spans the full width on desktop with a wider picture, the other two sit side by side below it; all stack on phones) with one picture, a short description, measured-result chips, tags, a role line and a repository link; clicking the picture opens it in a lightbox (Escape or Close dismisses it). Under "More projects", the remaining two are compact rows with a title, one line, three tags and a link, and no picture. Whichever item is nearest the middle of the screen (or clicked or focused) is marked with an accent border, and it lights up a pin on the chip.
 6. **Contact** - email, phone, LinkedIn, GitHub, CV download and a query form.
 
 Stack: Vite, React 19, TypeScript, three.js via React Three Fiber and drei, Vitest + Testing Library, Playwright, oxlint.
@@ -55,7 +55,7 @@ Edit only `src/content/index.ts` (types are in `src/content/types.ts`). Content 
 
 ### Images
 
-- Put them under `public/` (a featured project's picture in `public/projects/<project-id>/`, an optional experience image in `public/experience/`) and reference them by a path relative to `public/`, for example `projects/freertos-inspector/inspector.webp`. `src/content/assetUrl.ts` resolves the path against the deploy base. Absolute `https:` URLs are left untouched.
+- Put them under `public/` (a featured project's picture in `public/projects/<project-id>/`, an optional experience image in `public/experience/`) and reference them by a path relative to `public/`, for example `projects/freertos-inspector/inspector.webp`. Shipped pictures: `public/projects/buck-pi5/pcb-3d.webp`, `public/projects/freertos-inspector/inspector.webp`, `public/projects/ota-bootloader/arch.webp`. `src/content/assetUrl.ts` resolves the path against the deploy base. Absolute `https:` URLs are left untouched.
 - Only featured projects carry a picture (relative `.webp` under `public/projects/<id>/`, about 150 KB at most); compact projects have none. An Experience entry may optionally carry an `image` too. A test fails if an image is shipped that no content entry uses.
 - Every image needs descriptive `alt` text and a `caption` (validation rejects empty ones).
 

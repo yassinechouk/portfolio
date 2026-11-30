@@ -20,6 +20,37 @@ describe('shipped content', () => {
     expect(content.experience.length).toBeGreaterThanOrEqual(1)
   })
 
+  it('ships the hardware role, the buck converter first and three featured projects', () => {
+    expect(content.about.role).toBe('Embedded Systems & Hardware Engineering Student')
+    expect(content.about.highlights).toEqual(['Real-time firmware', 'PCB & power electronics', 'Hardware-in-the-loop testing'])
+    expect(content.projects.map((p) => p.id)).toEqual([
+      'buck-pi5',
+      'freertos-inspector',
+      'ota-bootloader',
+      'trackify',
+      'aqua-genius',
+    ])
+    expect(content.projects.filter((p) => p.featured)).toHaveLength(3)
+    const buck = content.projects[0]
+    expect(buck.metrics).toEqual(['5.17 V / 5 A', '94.7 % efficiency (simulated)', 'Output ≤ 6.2 V with a shorted MOSFET', '4-layer PCB, DRC clean'])
+    expect(buck.media[0].src).toBe('projects/buck-pi5/pcb-3d.webp')
+  })
+
+  it('keeps the testing skill id but labels it Hardware & testing', () => {
+    const g = content.skills.find((s) => s.id === 'testing')!
+    expect(g.label).toBe('Hardware & testing')
+    expect(g.items).toEqual([
+      'KiCad (schematic + 4-layer PCB)',
+      'LTspice / ngspice',
+      'Power electronics',
+      'Analog design',
+      'Hardware-in-the-loop (HIL)',
+      'On-target debugging',
+      'Oscilloscope',
+      'Logic analyzer',
+    ])
+  })
+
   it('has the six skill ids exactly once', () => {
     for (const id of ['languages', 'platforms', 'firmware', 'protocols', 'tools', 'testing']) {
       expect(content.skills.filter((s) => s.id === id), id).toHaveLength(1)
